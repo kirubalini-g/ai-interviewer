@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Interviewer: practise before the real one</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  
+<header><b>AI Interviewer</b><span id="who"></span></header>
+<main>
+
+<section id="auth">
+  <h1>Practise interviews that adapt to your resume.</h1>
+  <p class="lead">Upload your resume, paste a job description, and answer questions one at a time. You get a score and feedback on every answer, plus a final report.</p>
+  <div class="card">
+    <h2 id="authTitle">Log in</h2>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+    <label for="pw">Password (8+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="row" style="margin-top:16px">
+      <button id="authBtn">Log in</button>
+      <button class="ghost" id="swap">Create an account instead</button>
+    </div>
+    <p class="err" id="authErr" role="alert"></p>
+  </div>
+</section>
+
+<section id="home" class="hidden">
+  <div class="card">
+    <h2>Start an interview</h2>
+    <div class="row">
+      <div><label for="role">Role</label><input id="role" value="Python Full Stack Developer"></div>
+      <div><label for="level">Level</label><select id="level"><option>fresher</option><option>junior</option></select></div>
+      <div><label for="total">Questions</label><select id="total"><option>5</option><option>7</option><option>10</option></select></div>
+    </div>
+    <label for="jd">Job description (optional, paste it for sharper questions)</label>
+    <textarea id="jd"></textarea>
+    <label for="resume">Your resume text</label>
+    <textarea id="resume" placeholder="Paste your resume here, or upload a PDF below."></textarea>
+    <div style="margin-top:8px"><input id="pdf" type="file" accept="application/pdf" aria-label="Upload resume PDF"></div>
+    <div style="margin-top:16px"><button id="startBtn">Start interview</button></div>
+    <p class="err" id="homeErr" role="alert"></p>
+  </div>
+  <div class="card"><h2>Past interviews</h2><div id="hist">Loading…</div></div>
+</section>
+
+<section id="room" class="hidden">
+  <div class="card">
+    <div class="meta" id="progress"></div>
+    <div class="q" id="question"></div>
+    <label for="ans">Your answer</label>
+    <textarea id="ans" maxlength="2000"></textarea>
+    <div style="margin-top:14px"><button id="ansBtn">Submit answer</button></div>
+    <p class="err" id="roomErr" role="alert"></p>
+    <div id="fb" class="fb hidden"></div>
+  </div>
+</section>
+
+<section id="report" class="hidden">
+  <div class="card"><h2>Interview report</h2><pre id="reportText"></pre></div>
+  <div class="card"><h2>Your answers</h2><div id="turns"></div></div>
+  <button class="ghost" id="backBtn">Back to dashboard</button>
+</section>
+
+</main>
+
+
+<script src="/static/script.js"></script>
+
+
+</body>
+</html>
